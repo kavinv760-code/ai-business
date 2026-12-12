@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Analytics | ElectroVision</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 30px;
+    color: #1e293b;
+    background: linear-gradient(135deg, #e0e7ff, #f5e9ff, #dff7ff);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .4;
+    z-index: -1;
+}
+
+body::before {
+    background: #818cf8;
+    top: -80px;
+    left: -80px;
+}
+
+body::after {
+    background: #c084fc;
+    bottom: -80px;
+    right: -80px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #312e81, #6366f1, #9333ea);
+    color: white;
+    padding: 38px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 15px 35px rgba(79,70,229,.25);
+    animation: slideDown .7s ease;
+}
+
+.header::after {
+    content: "📊";
+    position: absolute;
+    right: 45px;
+    top: 15px;
+    font-size: 100px;
+    opacity: .15;
+    transform: rotate(-15deg);
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: .9;
+    line-height: 1.6;
+}
+
+/* SUMMARY */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.8);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30,41,59,.07);
+    transition: .3s;
+    animation: fadeUp .7s ease;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 155px;
+    color: white;
+    border: none;
+}
+
+.summary-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(30,41,59,.15);
+}
+
+.summary-card:nth-child(1) {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.summary-card:nth-child(2) {
+    background: linear-gradient(135deg, #0891b2, #22d3ee);
+}
+
+.summary-card:nth-child(3) {
+    background: linear-gradient(135deg, #059669, #34d399);
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: .9;
+    margin-bottom: 18px;
+}
+
+.summary-card h2 {
+    font-size: 29px;
+    font-weight: 800;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.summary-icon {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 42px;
+    opacity: .25;
+}
+
+/* CHART GRID */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.chart-card {
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.8);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30,41,59,.07);
+    min-width: 0;
+    transition: .3s;
+    animation: fadeUp .8s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30,41,59,.12);
+}
+
+.chart-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.chart-title .icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: #ede9fe;
+    font-size: 21px;
+}
+
+.chart-title h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #312e81;
+}
+
+.chart-title p {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.chart-container {
+    position: relative;
+    height: 310px;
+    width: 100%;
+}
+
+.monthly {
+    grid-column: 1 / -1;
+}
+
+.monthly .chart-container {
+    height: 350px;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.footer p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.back {
+    display: inline-block;
+    padding: 13px 23px;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 7px 18px rgba(99,102,241,.25);
+    transition: .3s;
+}
+
+.back:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(99,102,241,.4);
+}
+
+/* ANIMATIONS */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .monthly {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 14px;
+    }
+
+    .header {
+        padding: 25px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header::after {
+        font-size: 65px;
+        right: 15px;
+        top: 15px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        padding: 17px;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+
+    .monthly .chart-container {
+        height: 290px;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+        <h1>📊 Sales Analytics Dashboard</h1>
+        <p>Monitor business performance, showroom revenue, product categories and monthly sales growth.</p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-cards">
+
+        <div class="card summary-card">
+            <span class="summary-icon">🛒</span>
+            <h3>Total Sales Orders</h3>
+            <h2>{{ stats.total_orders or 0 }}</h2>
+        </div>
+
+        <div class="card summary-card">
+            <span class="summary-icon">📦</span>
+            <h3>Total Products Sold</h3>
+            <h2>{{ stats.total_products or 0 }}</h2>
+        </div>
+
+        <div class="card summary-card">
+            <span class="summary-icon">💰</span>
+            <h3>Total Revenue</h3>
+            <h2>₹{{ "%.2f"|format(stats.total_revenue or 0) }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="charts">
+
+        <div class="chart-card">
+            <div class="chart-title">
+                <span class="icon">🏢</span>
+                <div>
+                    <h2>Showroom-wise Revenue</h2>
+                    <p>Revenue comparison between showrooms</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="showroomChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">
+                <span class="icon">📦</span>
+                <div>
+                    <h2>Category-wise Revenue</h2>
+                    <p>Revenue distribution by product category</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">
+                <span class="icon">🏷️</span>
+                <div>
+                    <h2>Brand-wise Revenue</h2>
+                    <p>Compare revenue across different brands</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="brandChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card monthly">
+            <div class="chart-title">
+                <span class="icon">📈</span>
+                <div>
+                    <h2>Monthly Revenue Analysis</h2>
+                    <p>Track monthly business revenue growth</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        <p>⚡ ElectroVision | Smart Electronics Showroom Management</p>
+        <a href="/dashboard" class="back">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+
+<!-- DATA FROM FLASK -->
+
+<script id="showroomData" type="application/json">
+{{ showroom_data | tojson }}
+</script>
+
+<script id="categoryData" type="application/json">
+{{ category_data | tojson }}
+</script>
+
+<script id="brandData" type="application/json">
+{{ brand_data | tojson }}
+</script>
+
+<script id="monthlyData" type="application/json">
+{{ monthly_data | tojson }}
+</script>
+
+
+<script>
+
+// READ FLASK DATA
+
+const showroomData = JSON.parse(
+    document.getElementById("showroomData").textContent
+);
+
+const categoryData = JSON.parse(
+    document.getElementById("categoryData").textContent
+);
+
+const brandData = JSON.parse(
+    document.getElementById("brandData").textContent
+);
+
+const monthlyData = JSON.parse(
+    document.getElementById("monthlyData").textContent
+);
+
+
+// COMMON CHART SETTINGS
+
+Chart.defaults.font.family = "Inter";
+Chart.defaults.color = "#64748b";
+
+const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+        duration: 1400,
+        easing: "easeOutQuart"
+    },
+    plugins: {
+        legend: {
+            labels: {
+                usePointStyle: true,
+                padding: 18,
+                font: {
+                    size: 12,
+                    weight: "600"
+                }
+            }
+        },
+        tooltip: {
+            backgroundColor: "#1e1b4b",
+            titleColor: "#ffffff",
+            bodyColor: "#ffffff",
+            padding: 13,
+            cornerRadius: 10
+        }
+    }
+};
+
+
+// SHOWROOM CHART
+
+new Chart(document.getElementById("showroomChart"), {
+    type: "bar",
+
+    data: {
+        labels: showroomData.map(item => item.showroom_name),
+
+        datasets: [{
+            label: "Revenue (₹)",
+            data: showroomData.map(item => Number(item.revenue)),
+
+            backgroundColor: [
+                "rgba(99,102,241,.85)",
+                "rgba(6,182,212,.85)",
+                "rgba(168,85,247,.85)"
+            ],
+
+            borderColor: [
+                "#4f46e5",
+                "#0891b2",
+                "#9333ea"
+            ],
+
+            borderWidth: 2,
+            borderRadius: 10,
+            hoverBackgroundColor: "#9333ea"
+        }]
+    },
+
+    options: {
+        ...commonOptions,
+        plugins: {
+            ...commonOptions.plugins,
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: "#eef2ff"
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+
+// CATEGORY CHART
+
+new Chart(document.getElementById("categoryChart"), {
+    type: "doughnut",
+
+    data: {
+        labels: categoryData.map(item => item.product_category),
+
+        datasets: [{
+            data: categoryData.map(item => Number(item.revenue)),
+
+            backgroundColor: [
+                "#6366f1",
+                "#06b6d4",
+                "#f59e0b",
+                "#10b981",
+                "#ec4899",
+                "#8b5cf6",
+                "#f97316"
+            ],
+
+            borderColor: "#ffffff",
+            borderWidth: 3,
+            hoverOffset: 12
+        }]
+    },
+
+    options: {
+        ...commonOptions,
+        cutout: "65%"
+    }
+});
+
+
+// BRAND CHART
+
+new Chart(document.getElementById("brandChart"), {
+    type: "bar",
+
+    data: {
+        labels: brandData.map(item => item.product_brand),
+
+        datasets: [{
+            label: "Revenue (₹)",
+            data: brandData.map(item => Number(item.revenue)),
+
+            backgroundColor: [
+                "rgba(16,185,129,.85)",
+                "rgba(34,197,94,.85)",
+                "rgba(20,184,166,.85)",
+                "rgba(14,165,233,.85)"
+            ],
+
+            borderRadius: 10,
+            borderSkipped: false
+        }]
+    },
+
+    options: {
+        ...commonOptions,
+        indexAxis: "y",
+        plugins: {
+            ...commonOptions.plugins,
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                grid: {
+                    color: "#eef2ff"
+                }
+            },
+            y: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+
+// MONTHLY REVENUE CHART
+
+const monthNames = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+];
+
+const monthlyLabels = monthlyData.map(item => {
+
+    const parts = item.month.split("-");
+    const monthIndex = Number(parts[1]) - 1;
+
+    return monthNames[monthIndex] + " " + parts[0];
+
+});
+
+
+new Chart(document.getElementById("monthlyChart"), {
+    type: "line",
+
+    data: {
+        labels: monthlyLabels,
+
+        datasets: [{
+            label: "Monthly Revenue (₹)",
+
+            data: monthlyData.map(item => Number(item.revenue)),
+
+            borderColor: "#9333ea",
+            backgroundColor: "rgba(147,51,234,.13)",
+
+            fill: true,
+            tension: 0.4,
+
+            pointRadius: 6,
+            pointHoverRadius: 10,
+
+            pointBackgroundColor: "#9333ea",
+            pointBorderColor: "#ffffff",
+            pointBorderWidth: 3,
+
+            borderWidth: 3
+        }]
+    },
+
+    options: {
+        ...commonOptions,
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: "#eef2ff"
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

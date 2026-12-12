@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers | ElectroVision</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #2563eb;
+    --purple: #9333ea;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 30px;
+    color: #172554;
+    background: linear-gradient(-45deg,#dbeafe,#ede9fe,#fce7f3,#cffafe);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Floating glowing circles */
+
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: .35;
+    z-index: -1;
+    animation: bubbleFloat 8s infinite ease-in-out alternate;
+}
+
+.bubble.one {
+    width: 250px;
+    height: 250px;
+    background: #7c3aed;
+    top: 5%;
+    right: 5%;
+}
+
+.bubble.two {
+    width: 200px;
+    height: 200px;
+    background: #06b6d4;
+    bottom: 5%;
+    left: 3%;
+    animation-delay: 2s;
+}
+
+.bubble.three {
+    width: 130px;
+    height: 130px;
+    background: #ec4899;
+    top: 45%;
+    right: 25%;
+    animation-delay: 3s;
+}
+
+@keyframes bubbleFloat {
+    from {transform: translate(0,0) scale(1);}
+    to {transform: translate(35px,-45px) scale(1.2);}
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    animation: pageEnter 1s ease;
+}
+
+@keyframes pageEnter {
+    from {opacity: 0; transform: translateY(35px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 35px;
+    font-weight: 900;
+    color: #312e81;
+    text-shadow: 0 3px 15px #6366f133;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed,#db2777);
+    background-size: 200% 200%;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 8px 25px #7c3aed66;
+    transition: .4s;
+    animation: buttonGlow 3s infinite alternate;
+}
+
+.btn:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 15px 35px #7c3aed88;
+}
+
+@keyframes buttonGlow {
+    from {background-position: 0% 50%;}
+    to {background-position: 100% 50%;}
+}
+
+/* Summary Cards */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 22px;
+    color: white;
+    box-shadow: 0 15px 35px #1e293b22;
+    transition: .45s;
+    animation: cardEnter .8s ease backwards;
+}
+
+.card:nth-child(1) {
+    background: linear-gradient(135deg,#2563eb,#06b6d4);
+}
+
+.card:nth-child(2) {
+    background: linear-gradient(135deg,#7c3aed,#db2777);
+    animation-delay: .2s;
+}
+
+@keyframes cardEnter {
+    from {opacity: 0; transform: translateY(60px) rotateX(15deg);}
+    to {opacity: 1; transform: translateY(0) rotateX(0);}
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.025);
+    box-shadow: 0 22px 45px #1e293b33;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 25px solid #ffffff20;
+    border-radius: 50%;
+    top: -80px;
+    right: -40px;
+    animation: rotateCircle 10s linear infinite;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #ffffff15;
+    bottom: -45px;
+    left: 35%;
+}
+
+@keyframes rotateCircle {
+    to {transform: rotate(360deg);}
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffffdf;
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 29px;
+    background: #ffffff30;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff55;
+    animation: iconBounce 3s infinite ease-in-out;
+}
+
+@keyframes iconBounce {
+    0%,100% {transform: translateY(0) rotate(0);}
+    50% {transform: translateY(-8px) rotate(8deg);}
+}
+
+.card h2 {
+    font-size: 45px;
+    font-weight: 900;
+    margin-top: 25px;
+    color: white;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 15px #00000025;
+}
+
+.card small {
+    display: block;
+    margin-top: 8px;
+    color: #ffffffd9;
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+/* Table Section */
+
+.section {
+    padding: 30px;
+    border-radius: 23px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(20px);
+    border: 2px solid #ffffff;
+    box-shadow: 0 15px 45px #4338ca18;
+    animation: sectionEnter 1.2s ease;
+}
+
+@keyframes sectionEnter {
+    from {opacity: 0; transform: scale(.96);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.section h2 {
+    font-size: 23px;
+    font-weight: 900;
+    color: #312e81;
+}
+
+.section-subtitle {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.live-badge {
+    padding: 11px 18px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#dcfce7,#bbf7d0);
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 5px 15px #22c55e22;
+}
+
+.live-badge span {
+    display: inline-block;
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: #16a34a;
+    margin-right: 7px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,100% {opacity: 1; box-shadow: 0 0 0 0 #22c55e88;}
+    50% {opacity: .35; box-shadow: 0 0 0 7px #22c55e00;}
+}
+
+/* Table */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px #312e8110;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+thead {
+    background: linear-gradient(110deg,#1d4ed8,#7c3aed,#db2777);
+    background-size: 200% 200%;
+    animation: tableHeader 6s ease infinite;
+}
+
+@keyframes tableHeader {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+th {
+    padding: 19px 15px;
+    color: white;
+    font-size: 12px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 19px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #475569;
+}
+
+tbody tr {
+    background: #ffffff;
+    transition: .35s;
+    animation: rowAppear .6s ease backwards;
+}
+
+tbody tr:nth-child(2) {animation-delay: .08s;}
+tbody tr:nth-child(3) {animation-delay: .16s;}
+tbody tr:nth-child(4) {animation-delay: .24s;}
+tbody tr:nth-child(5) {animation-delay: .32s;}
+tbody tr:nth-child(6) {animation-delay: .40s;}
+
+@keyframes rowAppear {
+    from {opacity: 0; transform: translateX(-30px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+tbody tr:hover {
+    background: linear-gradient(90deg,#eff6ff,#f5f3ff,#fdf2f8);
+    transform: scale(1.006);
+    box-shadow: inset 5px 0 #7c3aed;
+}
+
+.customer-name {
+    color: #312e81;
+    font-weight: 900;
+}
+
+.phone {
+    color: #2563eb;
+    font-weight: 800;
+}
+
+.gender {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#ede9fe,#fce7f3);
+    color: #7c3aed;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #ddd6fe;
+}
+
+.count {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#dcfce7,#bbf7d0);
+    color: #15803d;
+    font-weight: 900;
+    box-shadow: 0 4px 12px #22c55e22;
+}
+
+.empty {
+    text-align: center;
+    padding: 50px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 30px;
+    padding: 15px;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media(max-width:650px) {
+    body {padding: 15px;}
+    .header h1 {font-size: 25px;}
+    .section {padding: 18px;}
+    .card {padding: 24px;}
+    .card h2 {font-size: 38px;}
+    .btn {width: 100%; text-align: center;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubble one"></div>
+<div class="bubble two"></div>
+<div class="bubble three"></div>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>👥 Customers Dashboard</h1>
+            <div class="subtitle">
+                Manage customer information and monitor AI prediction activity.
+            </div>
+        </div>
+
+        <a href="/dashboard" class="btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="summary">
+
+        <div class="card">
+            <div class="card-top">
+                <h3>Total Customers</h3>
+                <div class="card-icon">👥</div>
+            </div>
+
+            <h2 class="counter" data-target="{{ total_customers }}">0</h2>
+            <small>✦ Registered customers</small>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <h3>Total Predictions</h3>
+                <div class="card-icon">🤖</div>
+            </div>
+
+            <h2 class="counter" data-target="{{ total_predictions }}">0</h2>
+            <small>✦ AI prediction activities</small>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <div class="section-header">
+            <div>
+                <h2>📊 Customer Information</h2>
+                <div class="section-subtitle">
+                    Complete customer details and prediction history
+                </div>
+            </div>
+
+            <div class="live-badge">
+                <span></span> CUSTOMER RECORDS
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Customer ID</th>
+                        <th>Customer Name</th>
+                        <th>Phone Number</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Total Predictions</th>
+                        <th>Last Activity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ customer.customer_id }}</td>
+                        <td class="customer-name">{{ customer.customer_name }}</td>
+                        <td class="phone">{{ customer.phone }}</td>
+                        <td>{{ customer.customer_age or 'N/A' }}</td>
+                        <td>
+                            <span class="gender">
+                                {{ customer.customer_gender or 'N/A' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="count">
+                                {{ customer.total_predictions }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if customer.last_activity %}
+                                {{ customer.last_activity }}
+                            {% else %}
+                                No activity
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            👥 No customer records available.
+                            Add a new prediction to register a customer.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        ⚡ ElectroVision | Smart Electronics Showroom Management System
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".counter").forEach(counter => {
+
+    const target = Number(counter.dataset.target) || 0;
+    const duration = 1800;
+    const start = performance.now();
+
+    function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+
+        // Smooth count animation
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const value = Math.floor(target * eased);
+
+        counter.textContent = value.toLocaleString("en-IN");
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            counter.textContent = target.toLocaleString("en-IN");
+        }
+    }
+
+    requestAnimationFrame(update);
+});
+</script>
+
+</body>
+</html>

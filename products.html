@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Products | ElectroVision</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #7057f5;
+    --purple: #a052f5;
+    --cyan: #13bfd7;
+    --dark: #15152f;
+    --bg: #f5f6fc;
+    --text: #242544;
+    --muted: #8589a8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(110deg,#11132b,#29205c,#5142ad);
+    padding: 19px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 25px #201b4b35;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -.8px;
+}
+
+.logo span {
+    color: #b69aff;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #aaa6d3;
+    margin-top: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-right a {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 12px 18px;
+    background: #ffffff20;
+    border: 1px solid #ffffff25;
+    border-radius: 11px;
+    transition: .3s;
+}
+
+.header-right a:hover {
+    background: white;
+    color: #5142ad;
+    transform: translateY(-3px);
+}
+
+/* MAIN */
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5%;
+    animation: enter .7s ease;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 37px;
+    border-radius: 23px;
+    background: linear-gradient(115deg,#5142d5,#8556ef,#b05be9);
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: 0 14px 35px #7057f540;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #ffffff15;
+    right: 80px;
+    top: -150px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #ffffff12;
+    right: -50px;
+    bottom: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.hero p {
+    font-size: 12px;
+    margin-top: 10px;
+    color: #eee8ff;
+    line-height: 1.7;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #ffffff24;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* SUMMARY CARDS */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 19px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 25px #00000007;
+    border: 1px solid #efeff8;
+    transition: .3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #7057f525;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.summary-card:nth-child(1) .summary-icon {
+    background: #eeeaff;
+}
+
+.summary-card:nth-child(2) .summary-icon {
+    background: #e3faf2;
+}
+
+.summary-card:nth-child(3) .summary-icon {
+    background: #e2f7ff;
+}
+
+.summary-card p {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.summary-card h2 {
+    font-size: 22px;
+    margin-top: 5px;
+    font-weight: 800;
+}
+
+/* SECTION HEADER */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 32px 0 20px;
+}
+
+.section-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* SEARCH */
+
+.search-box {
+    position: relative;
+}
+
+.search {
+    width: 280px;
+    padding: 14px 17px 14px 42px;
+    border: 1px solid #e5e4f2;
+    border-radius: 13px;
+    background: white;
+    outline: none;
+    font-size: 12px;
+    transition: .3s;
+    box-shadow: 0 5px 15px #00000005;
+}
+
+.search-box::before {
+    content: "🔍";
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    font-size: 14px;
+}
+
+.search:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #7057f51a;
+}
+
+/* FILTER BUTTONS */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.categories button {
+    padding: 11px 19px;
+    border: 1px solid #e9e8f3;
+    border-radius: 11px;
+    background: white;
+    color: #777b96;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.categories button:hover,
+.categories button.active {
+    color: white;
+    background: linear-gradient(110deg,#6955eb,#a055ed);
+    border-color: transparent;
+    box-shadow: 0 7px 18px #7057f540;
+    transform: translateY(-3px);
+}
+
+/* PRODUCT GRID */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 22px;
+}
+
+/* PRODUCT CARD */
+
+.card {
+    background: white;
+    border-radius: 19px;
+    overflow: hidden;
+    border: 1px solid #ececf5;
+    box-shadow: 0 7px 24px #00000007;
+    transition: .35s;
+    animation: cardEnter .6s ease both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px #7057f526;
+    border-color: #d7ceff;
+}
+
+/* PRODUCT IMAGE */
+
+.product-img {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#f0edff,#f4f9ff);
+}
+
+.card:nth-child(3n+2) .product-img {
+    background: linear-gradient(135deg,#e7faff,#effaff);
+}
+
+.card:nth-child(3n+3) .product-img {
+    background: linear-gradient(135deg,#fff0f5,#fff8ee);
+}
+
+.product-img img {
+    width: 88%;
+    height: 85%;
+    object-fit: contain;
+    transition: .5s;
+    position: relative;
+    z-index: 2;
+}
+
+.card:hover .product-img img {
+    transform: scale(1.12);
+}
+
+.product-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: #ffffffd9;
+    color: #6353dc;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    z-index: 3;
+}
+
+/* PRODUCT INFO */
+
+.info {
+    padding: 19px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #eeebff;
+    color: #6955e5;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.info h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 13px 0 7px;
+    line-height: 1.5;
+}
+
+.info p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #6652e5;
+    margin: 15px 0 10px;
+}
+
+/* STOCK */
+
+.stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #14a879;
+    background: #e8faf2;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+.stock-dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    background: #14b881;
+}
+
+/* SALE BUTTON */
+
+.btn {
+    display: block;
+    text-align: center;
+    margin-top: 17px;
+    padding: 12px;
+    background: linear-gradient(110deg,#6955eb,#a055ed);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: linear-gradient(110deg,#392d9e,#7057f5);
+    box-shadow: 0 8px 18px #7057f544;
+    transform: translateY(-3px);
+}
+
+/* EMPTY */
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 65px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    background: white;
+    border-radius: 18px;
+    grid-column: 1/-1;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9295ac;
+    font-size: 11px;
+    margin-top: 25px;
+    border-top: 1px solid #eaeaf3;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .products {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .summary {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-right a {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    main {
+        padding: 20px 4%;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .product-img {
+        height: 145px;
+    }
+
+    .info {
+        padding: 12px;
+    }
+
+    .info h3 {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 17px;
+    }
+
+    .search-box,
+    .search {
+        width: 100%;
+    }
+
+    .section-head {
+        align-items: stretch;
+    }
+
+    .categories {
+        gap: 7px;
+    }
+
+    .categories button {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width:350px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        ⚡ Electro<span>Vision</span>
+        <small>SMART ELECTRONICS SHOWROOM</small>
+    </div>
+
+    <div class="header-right">
+        <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">⚡ PRODUCT MANAGEMENT</span>
+
+            <h1>Explore Our Products 📦</h1>
+
+            <p>
+                Discover premium electronics, explore different categories
+                and manage your showroom product collection.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">📦</div>
+
+            <div>
+                <p>Total Products</p>
+                <h2 id="totalProducts">8</h2>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon">🏷️</div>
+
+            <div>
+                <p>Categories</p>
+                <h2>04</h2>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon">✨</div>
+
+            <div>
+                <p>Product Status</p>
+                <h2>Active</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS TITLE -->
+
+    <div class="section-head">
+
+        <div>
+            <h2>Our Product Collection</h2>
+            <p>Browse and search your favourite electronics.</p>
+        </div>
+
+        <div class="search-box">
+            <input
+                class="search"
+                id="search"
+                type="text"
+                placeholder="Search products..."
+            >
+        </div>
+
+    </div>
+
+    <!-- CATEGORY FILTER -->
+
+    <div class="categories">
+
+        <button class="active" data-category="all">🌟 All Products</button>
+
+        <button data-category="mobile">📱 Mobiles</button>
+
+        <button data-category="laptop">💻 Laptops</button>
+
+        <button data-category="tv">📺 Smart TVs</button>
+
+        <button data-category="audio">🎧 Audio</button>
+
+    </div>
+
+    <!-- PRODUCT GRID -->
+
+    <div class="products" id="products">
+
+        <!-- MOBILE 1 -->
+
+        <div class="card" data-category="mobile">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 01</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600"
+                    alt="Samsung Smartphone"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">MOBILE</span>
+
+                <h3>Samsung Galaxy Smartphone</h3>
+
+                <p>8GB RAM | 256GB Storage</p>
+
+                <div class="price">₹35,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MOBILE 2 -->
+
+        <div class="card" data-category="mobile">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 02</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"
+                    alt="Apple iPhone"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">MOBILE</span>
+
+                <h3>Apple iPhone</h3>
+
+                <p>8GB RAM | 256GB Storage</p>
+
+                <div class="price">₹79,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- LAPTOP 1 -->
+
+        <div class="card" data-category="laptop">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 03</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+                    alt="HP Laptop"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">LAPTOP</span>
+
+                <h3>HP Pavilion Laptop</h3>
+
+                <p>16GB RAM | 512GB SSD</p>
+
+                <div class="price">₹62,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- LAPTOP 2 -->
+
+        <div class="card" data-category="laptop">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 04</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"
+                    alt="Dell Laptop"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">LAPTOP</span>
+
+                <h3>Dell Inspiron Laptop</h3>
+
+                <p>8GB RAM | 512GB SSD</p>
+
+                <div class="price">₹54,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- TV 1 -->
+
+        <div class="card" data-category="tv">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 05</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"
+                    alt="Samsung Smart TV"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">SMART TV</span>
+
+                <h3>Samsung 4K Smart TV</h3>
+
+                <p>55 Inch | Ultra HD</p>
+
+                <div class="price">₹49,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- TV 2 -->
+
+        <div class="card" data-category="tv">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 06</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600"
+                    alt="LG Television"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">SMART TV</span>
+
+                <h3>LG Smart Television</h3>
+
+                <p>43 Inch | 4K Display</p>
+
+                <div class="price">₹34,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- AUDIO 1 -->
+
+        <div class="card" data-category="audio">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 07</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+                    alt="Wireless Headphones"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">AUDIO</span>
+
+                <h3>Wireless Headphones</h3>
+
+                <p>Bluetooth | Noise Cancellation</p>
+
+                <div class="price">₹4,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- AUDIO 2 -->
+
+        <div class="card" data-category="audio">
+
+            <div class="product-img">
+
+                <span class="product-number">PRODUCT 08</span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"
+                    alt="Bluetooth Speaker"
+                >
+
+            </div>
+
+            <div class="info">
+
+                <span class="tag">AUDIO</span>
+
+                <h3>Bluetooth Speaker</h3>
+
+                <p>Wireless | Powerful Bass</p>
+
+                <div class="price">₹2,999</div>
+
+                <span class="stock">
+                    <span class="stock-dot"></span> In Stock
+                </span>
+
+                <a class="btn" href="{{ url_for('sales') }}">
+                    Record Sale →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- EMPTY MESSAGE -->
+
+        <div class="empty" id="empty">
+            <h2>🔍</h2>
+            <br>
+            No products found!
+            <p style="margin-top:8px;font-size:11px;">
+                Try searching with another product name.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 ElectroVision | Smart Electronics Showroom Management System
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const buttons = document.querySelectorAll('.categories button');
+
+const cards = document.querySelectorAll('.card');
+
+const search = document.getElementById('search');
+
+const empty = document.getElementById('empty');
+
+const totalProducts = document.getElementById('totalProducts');
+
+let category = 'all';
+
+function filterProducts() {
+
+    const word = search.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const categoryMatch =
+            category === 'all' ||
+            card.dataset.category === category;
+
+        const textMatch =
+            card.innerText.toLowerCase().includes(word);
+
+        if(categoryMatch && textMatch) {
+
+            card.style.display = 'block';
+
+            visibleCount++;
+
+        } else {
+
+            card.style.display = 'none';
+
+        }
+
+    });
+
+    empty.style.display =
+        visibleCount === 0 ? 'block' : 'none';
+
+    totalProducts.textContent = visibleCount;
+
+}
+
+// CATEGORY FILTER
+
+buttons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        buttons.forEach(b => b.classList.remove('active'));
+
+        button.classList.add('active');
+
+        category = button.dataset.category;
+
+        filterProducts();
+
+    });
+
+});
+
+// LIVE SEARCH
+
+search.addEventListener('input', filterProducts);
+
+// INITIAL COUNT
+
+filterProducts();
+
+</script>
+
+</body>
+</html>

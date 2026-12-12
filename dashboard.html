@@ -1,0 +1,1041 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ElectroVision | Smart Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --bg: #f5f6fc;
+    --sidebar: #11132b;
+    --primary: #6957f5;
+    --purple: #9b5cff;
+    --cyan: #12c8df;
+    --text: #202344;
+    --muted: #8589a8;
+    --white: #ffffff;
+    --shadow: 0 12px 35px rgba(38,35,90,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(160deg,#11132b,#201b4b,#29205c);
+    padding: 28px 17px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    padding: 5px 10px 35px;
+}
+
+.logo span {
+    color: #a58bff;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8588b6;
+    margin-top: 5px;
+}
+
+.menu-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #777aab;
+    letter-spacing: 1.5px;
+    padding: 18px 12px 10px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    border-radius: 11px;
+    text-decoration: none;
+    color: #b9bbd5;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: linear-gradient(100deg,#6957f5,#9656e9);
+    color: white;
+    box-shadow: 0 7px 22px #6957f566;
+    transform: translateX(4px);
+}
+
+.menu a .symbol {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.welcome p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.profile:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#6957f5,#c05cff);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 15px;
+}
+
+/* STAT CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 19px;
+    padding: 23px;
+    color: white;
+    min-height: 165px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.10);
+    transition: .35s;
+    animation: slideUp .7s ease both;
+}
+
+.card:nth-child(1) {
+    background: linear-gradient(135deg,#6555ef,#9274ff);
+}
+
+.card:nth-child(2) {
+    background: linear-gradient(135deg,#08a987,#39d8b0);
+}
+
+.card:nth-child(3) {
+    background: linear-gradient(135deg,#f05a7e,#ff9565);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px #00000020;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #ffffff18;
+    right: -45px;
+    top: -50px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #ffffff28;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.card-label {
+    font-size: 12px;
+    opacity: .9;
+    margin-top: 20px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-top: 6px;
+    font-weight: 800;
+}
+
+.card small {
+    font-size: 10px;
+    opacity: .85;
+}
+
+/* CONTENT GRID */
+
+.content {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 21px;
+}
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eeeefa;
+    margin-bottom: 21px;
+    min-width: 0;
+    transition: .3s;
+    animation: slideUp .8s ease both;
+}
+
+.panel:hover {
+    box-shadow: 0 15px 35px #3b36a012;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.panel-heading span {
+    font-size: 10px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #7255e9;
+    font-weight: 700;
+}
+
+.chart-box {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+.chart-note {
+    font-size: 10px;
+    color: #a0a3b8;
+    margin-top: 13px;
+}
+
+/* ACTIVITIES */
+
+.activity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f7;
+    font-size: 11px;
+    gap: 10px;
+}
+
+.activity:last-child {
+    border-bottom: none;
+}
+
+.activity-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.activity-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #f1efff;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.activity-value {
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* QUICK ACTIONS */
+
+.quick {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.quick a {
+    padding: 17px 10px;
+    border-radius: 13px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6251d9;
+    background: linear-gradient(135deg,#f0edff,#f9f5ff);
+    border: 1px solid #e8e3ff;
+    transition: .3s;
+}
+
+.quick a:nth-child(2n) {
+    background: linear-gradient(135deg,#e9fbff,#effbff);
+    color: #078ca9;
+    border-color: #d7f4fa;
+}
+
+.quick a:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg,#6957f5,#a15cff);
+    color: white;
+    box-shadow: 0 9px 20px #6957f544;
+}
+
+/* DATABASE STATUS */
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e9fbf3;
+    color: #15976b;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    background: #18bd83;
+    border-radius: 50%;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .cards {
+        gap: 12px;
+    }
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 7px;
+    }
+
+    .logo {
+        font-size: 10px;
+        padding: 5px 2px 25px;
+        word-break: break-word;
+    }
+
+    .logo small,
+    .menu-title {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 13px 5px;
+        font-size: 0;
+    }
+
+    .menu a .symbol {
+        font-size: 19px;
+    }
+
+    .main {
+        padding: 14px;
+    }
+
+    .welcome h1 {
+        font-size: 18px;
+    }
+
+    .welcome p {
+        font-size: 10px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 145px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .chart-box {
+        height: 220px;
+    }
+
+    .profile {
+        padding: 8px;
+    }
+
+    .profile .profile-text {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        ⚡ Electro<span>Vision</span>
+        <small>SMART SHOWROOM SYSTEM</small>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="menu">
+
+        <a class="active" href="/dashboard">
+            <span class="symbol">📊</span> Dashboard
+        </a>
+
+        <a href="/showroom">
+            <span class="symbol">🏬</span> Showroom
+        </a>
+
+        <a href="/products">
+            <span class="symbol">📦</span> Products
+        </a>
+
+        <a href="/sales">
+            <span class="symbol">💰</span> Sales
+        </a>
+
+        <a href="/sales_history">
+            <span class="symbol">📋</span> Sales History
+        </a>
+
+        <a href="/sales_analytics">
+            <span class="symbol">📈</span> Sales Analytics
+        </a>
+
+        <div class="menu-title">AI INTELLIGENCE</div>
+
+        <a href="/recommendation">
+            <span class="symbol">🤖</span> AI Recommendation
+        </a>
+
+        <a href="/prediction">
+            <span class="symbol">🔮</span> Sales Prediction
+        </a>
+
+        <a href="/history">
+            <span class="symbol">🕘</span> Prediction History
+        </a>
+
+        <div class="menu-title">MANAGEMENT</div>
+
+        <a href="/customers">
+            <span class="symbol">👥</span> Customers
+        </a>
+
+        <a href="/reports">
+            <span class="symbol">📑</span> Reports
+        </a>
+
+        <a href="{{ url_for('admin_login') }}">
+            <span class="symbol">⚙️</span> Admin
+        </a>
+
+    </nav>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+            <h1>Dashboard Overview 👋</h1>
+            <p>Welcome back! Manage your smart electronics showroom.</p>
+        </div>
+
+        <a href="{{ url_for('admin_login') }}" class="profile">
+            <div class="avatar">👤</div>
+            <span class="profile-text">Admin Panel</span>
+        </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon">🤖</div>
+                <span>AI SYSTEM</span>
+            </div>
+            <p class="card-label">Total AI Predictions</p>
+            <h2>{{ stats.total }}</h2>
+            <small>MySQL Database Records</small>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon">✅</div>
+                <span>POSITIVE</span>
+            </div>
+            <p class="card-label">Likely to Purchase</p>
+            <h2>{{ stats.likely_count }}</h2>
+            <small>Positive Predictions</small>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon">❌</div>
+                <span>NEGATIVE</span>
+            </div>
+            <p class="card-label">Unlikely to Purchase</p>
+            <h2>{{ stats.unlikely_count }}</h2>
+            <small>Negative Predictions</small>
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <div>
+
+            <!-- MONTHLY SALES -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>📈 Monthly Sales Overview</h3>
+                    <span>REVENUE</span>
+                </div>
+
+                <div class="chart-box">
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <p class="chart-note">
+                    Monthly revenue based on MySQL sales records.
+                </p>
+
+            </div>
+
+            <!-- SHOWROOM SALES -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>🏬 Showroom Performance</h3>
+                    <span>COMPARISON</span>
+                </div>
+
+                <div class="chart-box">
+                    <canvas id="showroomChart"></canvas>
+                </div>
+
+                <p class="chart-note">
+                    Revenue comparison across all showrooms.
+                </p>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>⚡ Quick Actions</h3>
+                    <span>SHORTCUTS</span>
+                </div>
+
+                <div class="quick">
+
+                    <a href="/products">📦 Add Products</a>
+                    <a href="/sales">💰 Record Sales</a>
+                    <a href="/prediction">🤖 Predict Purchase</a>
+                    <a href="/reports">📑 View Reports</a>
+                    <a href="/sales_analytics">📊 Sales Analytics</a>
+                    <a href="/sales_history">📋 Sales History</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <!-- AI PREDICTION -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>🎯 AI Prediction Results</h3>
+                    <span>AI ANALYTICS</span>
+                </div>
+
+                <div class="chart-box">
+
+                    <canvas
+                        id="categoryChart"
+                        data-likely="{{ stats.likely_count }}"
+                        data-unlikely="{{ stats.unlikely_count }}">
+                    </canvas>
+
+                </div>
+
+                <p class="chart-note">
+                    Purchase prediction distribution.
+                </p>
+
+            </div>
+
+            <!-- ACTIVITIES -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>🕘 Recent Activities</h3>
+
+                    <div class="status">
+                        <span class="dot"></span>
+                        Database Connected
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-left">
+                        <div class="activity-icon">🤖</div>
+                        Total AI Predictions
+                    </div>
+                    <span class="activity-value">{{ stats.total }}</span>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-left">
+                        <div class="activity-icon">✅</div>
+                        Likely to Purchase
+                    </div>
+                    <span class="activity-value">{{ stats.likely_count }}</span>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-left">
+                        <div class="activity-icon">❌</div>
+                        Unlikely to Purchase
+                    </div>
+                    <span class="activity-value">{{ stats.unlikely_count }}</span>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-left">
+                        <div class="activity-icon">🗄️</div>
+                        Database Status
+                    </div>
+                    <span style="color:#16a779;font-weight:800">
+                        Connected
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+</div>
+
+<!-- DATABASE DATA -->
+
+<script id="monthlySalesData" type="application/json">
+{{ monthly_sales | tojson }}
+</script>
+
+<script id="showroomData" type="application/json">
+{{ showroom_data | tojson }}
+</script>
+
+<!-- CHART CONFIGURATION -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    Chart.defaults.font.family = "Inter";
+    Chart.defaults.color = "#8589a8";
+
+    const monthlySales = JSON.parse(
+        document.getElementById("monthlySalesData").textContent
+    );
+
+    const showroomData = JSON.parse(
+        document.getElementById("showroomData").textContent
+    );
+
+    // MONTHLY SALES CHART
+
+    const salesCanvas = document.getElementById("salesChart");
+
+    if (monthlySales.length > 0) {
+
+        const ctx = salesCanvas.getContext("2d");
+
+        const gradient = ctx.createLinearGradient(0,0,0,260);
+
+        gradient.addColorStop(0,"rgba(105,87,245,0.30)");
+        gradient.addColorStop(1,"rgba(105,87,245,0.01)");
+
+        new Chart(salesCanvas, {
+
+            type: "line",
+
+            data: {
+                labels: monthlySales.map(item => item.month),
+
+                datasets: [{
+                    label: "Monthly Revenue",
+                    data: monthlySales.map(item => Number(item.revenue)),
+                    borderColor: "#7257f5",
+                    backgroundColor: gradient,
+                    fill: true,
+                    tension: 0.45,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: "#ffffff",
+                    pointBorderColor: "#7257f5",
+                    pointBorderWidth: 3
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    x: {
+                        grid: { display: false }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: "#f0eff8" },
+
+                        ticks: {
+                            callback: value =>
+                                "₹" + value.toLocaleString("en-IN")
+                        }
+                    }
+                }
+            }
+
+        });
+
+    } else {
+
+        salesCanvas.parentElement.innerHTML =
+        '<p style="text-align:center;padding:90px 10px;color:#999">No sales records available yet.</p>';
+
+    }
+
+    // AI PREDICTION CHART
+
+    const predictionCanvas =
+        document.getElementById("categoryChart");
+
+    const likely = Number(predictionCanvas.dataset.likely || 0);
+    const unlikely = Number(predictionCanvas.dataset.unlikely || 0);
+
+    new Chart(predictionCanvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Likely to Purchase",
+                "Unlikely to Purchase"
+            ],
+
+            datasets: [{
+
+                data: [likely, unlikely],
+
+                backgroundColor: [
+                    "#16c79a",
+                    "#ff6685"
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 12,
+                spacing: 5
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "72%",
+
+            plugins: {
+
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: "circle"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+    // SHOWROOM COMPARISON
+
+    const showroomCanvas =
+        document.getElementById("showroomChart");
+
+    if (showroomData.length > 0) {
+
+        new Chart(showroomCanvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: showroomData.map(
+                    item => item.showroom_name
+                ),
+
+                datasets: [{
+
+                    label: "Showroom Revenue",
+
+                    data: showroomData.map(
+                        item => Number(item.revenue)
+                    ),
+
+                    backgroundColor: [
+                        "#7257f5",
+                        "#12c8df",
+                        "#ff9a62",
+                        "#ed6caa",
+                        "#26c69a"
+                    ],
+
+                    borderRadius: 9,
+                    borderSkipped: false,
+                    maxBarThickness: 55
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+
+                    x: {
+                        grid: { display: false }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: "#f0eff8" },
+
+                        ticks: {
+                            callback: value =>
+                                "₹" + value.toLocaleString("en-IN")
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    } else {
+
+        showroomCanvas.parentElement.innerHTML =
+        '<p style="text-align:center;padding:90px 10px;color:#999">No showroom sales available yet.</p>';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Record Sales | ElectroVision</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #7057f5;
+    --purple: #a052f5;
+    --cyan: #12bfd7;
+    --dark: #15152f;
+    --bg: #f5f6fc;
+    --text: #242544;
+    --muted: #8589a8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 35px 18px;
+}
+
+/* BACKGROUND DECORATION */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #a58bff25;
+    border-radius: 50%;
+    filter: blur(90px);
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #12bfd720;
+    border-radius: 50%;
+    filter: blur(90px);
+    bottom: -100px;
+    right: -100px;
+    pointer-events: none;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    animation: pageEnter .8s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: #25234c;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 11px;
+    background: white;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #00000009;
+    transition: .3s;
+}
+
+.back:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px #7057f544;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border-radius: 21px;
+    background: linear-gradient(115deg,#5142d5,#8256ee,#ae58e7);
+    color: white;
+    margin-bottom: 25px;
+    box-shadow: 0 13px 35px #7057f544;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #ffffff18;
+    top: -120px;
+    right: 90px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #ffffff15;
+    bottom: -110px;
+    right: -30px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #ffffff25;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.hero h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.hero p {
+    font-size: 12px;
+    color: #eeeaff;
+    margin-top: 9px;
+    line-height: 1.7;
+}
+
+/* FORM BOX */
+
+.form-box {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px #25234c0d;
+    border: 1px solid #eeeefa;
+    animation: slideUp .9s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FORM HEADING */
+
+.form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.form-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.step {
+    background: #eeeaff;
+    color: #7057f5;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* MESSAGES */
+
+.message,
+.error {
+    padding: 14px 17px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    animation: slideUp .4s ease;
+}
+
+.message {
+    background: linear-gradient(100deg,#dcfce7,#e8fff4);
+    color: #15845a;
+    border: 1px solid #bbf7d0;
+}
+
+.error {
+    background: linear-gradient(100deg,#fee2e2,#fff0f0);
+    color: #b42335;
+    border: 1px solid #fecaca;
+}
+
+/* SECTION LABEL */
+
+.section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7057f5;
+    margin: 27px 0 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #efeff8;
+}
+
+/* GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 21px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #444565;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #e5e5f1;
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #252544;
+    background: #fafaff;
+    transition: .3s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #7057f5;
+    background: white;
+    box-shadow: 0 0 0 4px #7057f51a;
+    transform: translateY(-2px);
+}
+
+.field input[readonly] {
+    background: #f1f0ff;
+    color: #6452c9;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+/* AVAILABLE STOCK */
+
+.available {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #159b73;
+}
+
+/* TOTAL AMOUNT */
+
+.total-box {
+    margin-top: 27px;
+    padding: 23px;
+    border-radius: 15px;
+    background: linear-gradient(110deg,#f0edff,#eaf9ff);
+    border: 1px solid #e2dcff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.total-box p {
+    color: #696b8a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.total-box h2 {
+    color: #654ee2;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.total-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#7057f5,#a052f5);
+    color: white;
+    font-size: 22px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#6250e8,#9b52ed);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    cursor: pointer;
+    transition: .35s;
+    box-shadow: 0 9px 22px #7057f544;
+}
+
+.submit-btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(110deg,#4132b9,#7844d9);
+    box-shadow: 0 14px 28px #7057f555;
+}
+
+.submit-btn:active {
+    transform: scale(.98);
+}
+
+.submit-btn:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    color: #989ab0;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .total-box h2 {
+        font-size: 23px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            ⚡ Electro<span>Vision</span>
+            <small>SMART ELECTRONICS SHOWROOM</small>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">💰 SALES MANAGEMENT</span>
+
+            <h1>Record New Sale</h1>
+
+            <p>
+                Create a new sales transaction, select available stock
+                and manage your showroom sales efficiently.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FORM -->
+
+    <div class="form-box">
+
+        <div class="form-heading">
+
+            <div>
+                <h2>Sales Information</h2>
+                <p>Enter the product and sales details below.</p>
+            </div>
+
+            <span class="step">STEP 01 / SALES</span>
+
+        </div>
+
+        <!-- FLASH MESSAGES -->
+
+        {% if success %}
+            <div class="message">
+                ✅ {{ success }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+
+        {% if stock_products %}
+
+        <form action="/add_sale" method="POST" id="salesForm">
+
+            <!-- PRODUCT SELECTION -->
+
+            <div class="section-label">
+                📦 PRODUCT SELECTION
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field full">
+
+                    <label>Select Available Stock Product *</label>
+
+                    <select id="stock_product" required>
+
+                        <option value="">
+                            Choose a product from available stock
+                        </option>
+
+                        {% for product in stock_products %}
+
+                        <option
+                            value="{{ product.stock_id }}"
+                            data-showroom="{{ product.showroom_name }}"
+                            data-category="{{ product.product_category }}"
+                            data-brand="{{ product.product_brand }}"
+                            data-name="{{ product.product_name }}"
+                            data-price="{{ product.unit_price }}"
+                            data-quantity="{{ product.quantity }}">
+
+                            {{ product.showroom_name }} -
+                            {{ product.product_name }} -
+                            Available: {{ product.quantity }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT DETAILS -->
+
+            <div class="section-label">
+                🏬 PRODUCT DETAILS
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>Showroom Name</label>
+
+                    <input
+                        type="text"
+                        id="showroom_name"
+                        name="showroom_name"
+                        placeholder="Auto filled"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>Product Category</label>
+
+                    <input
+                        type="text"
+                        id="product_category"
+                        name="product_category"
+                        placeholder="Auto filled"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>Product Brand</label>
+
+                    <input
+                        type="text"
+                        id="product_brand"
+                        name="product_brand"
+                        placeholder="Auto filled"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>Product Name</label>
+
+                    <input
+                        type="text"
+                        id="product_name"
+                        name="product_name"
+                        placeholder="Auto filled"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- SALES DETAILS -->
+
+            <div class="section-label">
+                💳 SALES DETAILS
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>Quantity *</label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        min="1"
+                        step="1"
+                        placeholder="Enter quantity"
+                        required
+                    >
+
+                    <small
+                        class="available"
+                        id="available_text">
+                    </small>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Unit Price (₹)</label>
+
+                    <input
+                        type="number"
+                        id="unit_price"
+                        name="unit_price"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Auto filled"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- TOTAL -->
+
+            <div class="total-box">
+
+                <div>
+                    <p>ESTIMATED TOTAL AMOUNT</p>
+                    <h2 id="totalAmount">₹0.00</h2>
+                </div>
+
+                <div class="total-icon">
+                    ₹
+                </div>
+
+            </div>
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+
+                ＋ Save Sales Record
+
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="error">
+            ⚠️ No available stock products found.
+            Please add products in the Stock Management page first.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        © 2026 ElectroVision | Smart Electronics Showroom Management System
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const stockDropdown = document.getElementById("stock_product");
+
+if (stockDropdown) {
+
+    const showroom = document.getElementById("showroom_name");
+    const category = document.getElementById("product_category");
+    const brand = document.getElementById("product_brand");
+    const name = document.getElementById("product_name");
+
+    const price = document.getElementById("unit_price");
+    const quantity = document.getElementById("quantity");
+
+    const availableText = document.getElementById("available_text");
+    const totalAmount = document.getElementById("totalAmount");
+
+    const salesForm = document.getElementById("salesForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let available = 0;
+
+    // CLEAR FORM
+
+    function clearFields() {
+
+        showroom.value = "";
+        category.value = "";
+        brand.value = "";
+        name.value = "";
+
+        price.value = "";
+        quantity.value = "";
+
+        quantity.removeAttribute("max");
+
+        available = 0;
+
+        availableText.textContent = "";
+
+        totalAmount.textContent = "₹0.00";
+    }
+
+    // CALCULATE TOTAL
+
+    function calculateTotal() {
+
+        const unitPrice = Number(price.value) || 0;
+        const qty = Number(quantity.value) || 0;
+
+        const total = unitPrice * qty;
+
+        totalAmount.textContent =
+            "₹" + total.toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+    }
+
+    // SELECT STOCK PRODUCT
+
+    stockDropdown.addEventListener("change", function() {
+
+        const selected = this.options[this.selectedIndex];
+
+        if (!selected.value) {
+
+            clearFields();
+
+            return;
+        }
+
+        showroom.value = selected.dataset.showroom;
+        category.value = selected.dataset.category;
+        brand.value = selected.dataset.brand;
+        name.value = selected.dataset.name;
+
+        price.value = selected.dataset.price;
+
+        available = parseInt(selected.dataset.quantity, 10);
+
+        quantity.value = "";
+
+        quantity.max = available;
+
+        availableText.textContent =
+            "✓ Available stock: " + available + " units";
+
+        calculateTotal();
+
+    });
+
+    // QUANTITY VALIDATION
+
+    quantity.addEventListener("input", function() {
+
+        let qty = Number(this.value);
+
+        if (this.value !== "" && qty > available) {
+
+            availableText.textContent =
+                "⚠ Only " + available + " units available.";
+
+            availableText.style.color = "#dc3545";
+
+        } else {
+
+            availableText.textContent =
+                available > 0
+                    ? "✓ Available stock: " + available + " units"
+                    : "";
+
+            availableText.style.color = "#159b73";
+
+        }
+
+        calculateTotal();
+
+    });
+
+    // FORM SUBMISSION
+
+    salesForm.addEventListener("submit", function(event) {
+
+        const selected =
+            stockDropdown.options[stockDropdown.selectedIndex];
+
+        const enteredQuantity = Number(quantity.value);
+
+        if (!selected || !selected.value) {
+
+            event.preventDefault();
+
+            alert("Please select a product from available stock.");
+
+            return;
+        }
+
+        if (
+            !Number.isInteger(enteredQuantity) ||
+            enteredQuantity < 1 ||
+            enteredQuantity > available
+        ) {
+
+            event.preventDefault();
+
+            alert(
+                "Enter a valid quantity. Available stock: " + available
+            );
+
+            return;
+        }
+
+        if (Number(price.value) <= 0) {
+
+            event.preventDefault();
+
+            alert("Invalid product price.");
+
+            return;
+        }
+
+        // PREVENT DOUBLE CLICK
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent = "Saving Sales Record...";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
